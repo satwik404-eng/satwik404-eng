@@ -175,31 +175,67 @@ if (current.length) contrib.text(range(current), 876, 242, { size: 15, tone: 'qu
 add('projects', 'Projects', full, 108).heading('Projects');
 if (config.featuredProject) {
   const { name, title, description, hardware } = config.featuredProject;
-  const card = add('featured-project', `${name}. ${title}. ${description} ${hardware}.`, full, 308);
-  const signal = 'M752 203C781 204 791 186 808 184S842 219 865 200 876 117 904 124 929 224 956 208 975 147 1000 145 1022 177 1044 173 1061 105 1091 106 1119 171 1140 164 1173 137 1200 149';
+  const card = add('featured-project', `${name}. ${title}. ${description} ${hardware}. Animated gesture path, sensor data transfer and illustrative waveform.`, full, 308);
+  const gesture = 'M755 191C786 215 802 150 828 136S863 175 898 117';
+  const packet = 'M1045 139H1144';
+  const signal = 'M955 218H973Q981 218 986 210L997 192Q1005 179 1012 199L1027 232Q1032 244 1041 223L1057 198Q1062 190 1068 202L1082 219H1100L1111 210 1123 194Q1128 184 1134 198L1145 228Q1150 245 1160 227L1171 208Q1176 201 1182 211L1190 219H1227';
+  const pins = x => Array.from({ length: 5 }, (_, i) =>
+    `<circle cx="${x}" cy="${122 + i * 8}" r="1.25" fill="var(--quiet)"/>`).join('');
   card.background.push(`
 <defs>
-  <pattern id="signal-grid" width="24" height="24" patternUnits="userSpaceOnUse">
-    <path d="M24 0H0V24" fill="none" stroke="var(--faint)" stroke-width=".8"/>
+  <pattern id="signal-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M20 0H0V20" fill="none" stroke="var(--faint)" stroke-width=".75"/>
   </pattern>
   <clipPath id="signal-window"><rect x="724" y="22" width="534" height="264" rx="12"/></clipPath>
 </defs>
 <rect x="724" y="22" width="534" height="264" rx="12" fill="var(--panel)"/>
-<rect x="724" y="22" width="534" height="264" fill="url(#signal-grid)" opacity=".7" clip-path="url(#signal-window)"/>
-<path d="M750 166H1220 M750 227H1220 M750 104H1220" fill="none" stroke="var(--faint)"/>
-<path d="${signal}" fill="none" stroke="var(--tube)" stroke-width="1.3" opacity=".31"/>
-<path d="M46 233H659" stroke="var(--faint)"/>`);
-  card.tube(signal, { start: .27, duration: 1.9, width: 2.4 });
-  card.effects.push('.signal-point{offset-path:path("' + signal + '");animation:trace-signal 6s cubic-bezier(.35,0,.3,1) infinite}');
-  card.effects.push('@keyframes trace-signal{0%,13%{offset-distance:0%;opacity:0}20%{opacity:1}65%{opacity:1}76%,100%{offset-distance:100%;opacity:0}}');
-  card.foreground.push('<circle class="signal-point motion-only" r="4.3" fill="var(--text)"/>');
+<rect x="724" y="22" width="534" height="264" fill="url(#signal-grid)" opacity=".58" clip-path="url(#signal-window)"/>
+<path d="M930 51V252 M954 218H1227 M46 233H659" fill="none" stroke="var(--faint)"/>
+<path d="${gesture}" fill="none" stroke="var(--tube)" opacity=".34" stroke-dasharray="2 5"/>
+<circle cx="755" cy="191" r="3" fill="var(--tube)" opacity=".75"/>
+<circle cx="898" cy="117" r="3" fill="var(--tube)" opacity=".75"/>
+<rect x="955" y="110" width="89" height="56" rx="6" fill="var(--bg)" stroke="var(--tube)" stroke-opacity=".62"/>
+${pins(963)}${pins(1036)}
+<rect x="989" y="126" width="23" height="23" rx="2" fill="var(--faint)" stroke="var(--tube)"/>
+<path d="M976 121h10m31 0h7m-48 33h10m31 0h7" stroke="var(--quiet)" opacity=".72"/>
+<rect x="1145" y="110" width="82" height="56" rx="6" fill="var(--bg)" stroke="var(--tube)" stroke-opacity=".62"/>
+${pins(1153)}${pins(1219)}
+<rect x="1168" y="117" width="36" height="21" rx="2" fill="var(--faint)" stroke="var(--tube)"/>
+<path d="M1172 143v11h6v-10h5v10h5v-10h5v10h6" fill="none" stroke="var(--tube)" stroke-opacity=".75"/>
+<path d="${packet}m-9 -4 9 4-9 4" fill="none" stroke="var(--tube)" stroke-opacity=".58"/>
+<path d="${signal}" fill="none" stroke="var(--tube)" stroke-width="1.6" opacity=".63" stroke-linecap="round"/>
+`);
+  card.effects.push(`
+.gesture-trace{animation:gesture-trace 5.2s cubic-bezier(.35,.04,.3,1) infinite}
+.motion-sensor{offset-path:path("${gesture}");offset-anchor:0 0;offset-rotate:0deg;animation:gesture-marker 5.2s cubic-bezier(.35,.04,.3,1) infinite}
+.motion-packet{offset-path:path("${packet}");offset-anchor:center;offset-rotate:0deg;animation:data-packet 5.2s ease-in-out infinite}
+.signal-trace{animation:signal-trace 5.2s linear infinite}
+@keyframes gesture-trace{0%,8%{stroke-dashoffset:1;opacity:0}10%{opacity:1}46%,65%{stroke-dashoffset:0;opacity:1}80%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes gesture-marker{0%,8%{offset-distance:0%;opacity:0}12%{opacity:1}46%,65%{offset-distance:100%;opacity:1}80%,100%{offset-distance:100%;opacity:0}}
+@keyframes data-packet{0%,36%{offset-distance:0%;opacity:0}40%{opacity:1}64%{opacity:1}68%,100%{offset-distance:100%;opacity:0}}
+@keyframes signal-trace{0%,44%{stroke-dashoffset:1;opacity:0}46%{opacity:1}84%,91%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}`);
+  card.foreground.push(`
+<g class="motion-only">
+  <path class="tube gesture-trace" d="${gesture}" pathLength="1" stroke="var(--tube)" stroke-width="2.5"/>
+  <g class="motion-sensor">
+    <circle r="10" fill="var(--panel)" stroke="var(--tube)" stroke-opacity=".7"/>
+    <rect x="-5" y="-4" width="10" height="8" rx="1.2" fill="var(--tube)"/>
+    <rect x="-2" y="-2" width="4" height="4" rx=".45" fill="var(--bg)"/>
+  </g>
+  <circle class="motion-packet" r="3.1" fill="var(--text)"/>
+  <path class="tube signal-trace" d="${signal}" pathLength="1" stroke="var(--soft)" stroke-width="2.15"/>
+</g>`);
   card.text('FEATURED RESEARCH', 49, 57, { size: 16, tone: 'soft', start: .08, letter: 2 });
   card.text(name, 44, 139, { size: 82, heading: true, letter: -3.4, start: .16 });
   card.text(title, 48, 179, { size: 31, tone: 'soft', heading: true, start: .25 });
   card.text(description, 48, 214, { size: 25, tone: 'quiet', heading: true, start: .32 });
   card.text(hardware, 48, 270, { size: 21, tone: 'quiet', start: .43 });
-  card.text('MOTION SIGNAL · ILLUSTRATION', 751, 259, { size: 15, tone: 'quiet', start: .37, letter: .65 });
-  card.tube('M1173 56h43m-11 -11l11 11 -11 11', { start: .5, duration: .42, width: 1.8 });
+  card.text('AIRGESTURE', 747, 66, { size: 14, tone: 'soft', start: .12, letter: .7 });
+  card.text('MPU6050', 999, 96, { size: 17, anchor: 'middle', start: .17 });
+  card.text('ESP32', 1186, 96, { size: 17, anchor: 'middle', start: .21 });
+  card.text('MOTION DATA', 1094, 126, { size: 11, anchor: 'middle', tone: 'quiet', start: .25 });
+  card.text('ILLUSTRATIVE SIGNAL', 955, 259, { size: 12, tone: 'quiet', start: .3, letter: .45 });
+  card.tube('M1198 55h25m-7 -7l7 7 -7 7', { start: .5, duration: .42, width: 1.5 });
 }
 
 for (const [i, project] of config.projects.entries()) {

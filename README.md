@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/satwik404-eng/ghostkey"><img src="profile/cards/featured-project-dark.svg" alt="Ghostkey. AirGesture authentication. Training an AI model on personal gestures. MPU6050 motion capture via ESP32." width="100%" /></a>
+  <a href="https://github.com/satwik404-eng/ghostkey"><img src="profile/cards/featured-project-dark.svg" alt="Ghostkey. AirGesture authentication. Training an AI model on personal gestures. MPU6050 motion capture via ESP32. Animated gesture path, sensor data transfer and illustrative waveform." width="100%" /></a>
 </p>
 
 <p align="center">
