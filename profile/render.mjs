@@ -41,10 +41,11 @@ const totalBytes = Object.values(sizes).reduce((total, size) => total + size, 0)
 const languages = Object.entries(sizes).slice(0, 5).map(([name, size]) => [name, size / totalBytes]);
 if (Object.keys(sizes).length > 5) languages.push(['Other', 1 - languages.reduce((sum, [, share]) => sum + share, 0)]);
 
-const header = add('header', `${config.name}, ${config.role} at ${config.location}, @${config.username}. Animated mint portrait tracing.`, full, 414);
+const header = add('header', `${config.name}, ${config.role} at ${config.location}, @${config.username}. Static portrait with an animated hairline outline.`, full, 414);
 header.background.push(`
 <defs>
   <clipPath id="portrait-window"><rect x="743" y="24" width="513" height="366" rx="12"/></clipPath>
+  <clipPath id="hairline"><rect x="0" y="0" width="420" height="122"/></clipPath>
   <pattern id="portrait-grid" width="27" height="27" patternUnits="userSpaceOnUse">
     <path d="M27 0H0V27" fill="none" stroke="var(--faint)" stroke-width=".8"/>
   </pattern>
@@ -61,23 +62,19 @@ header.background.push(`
 const photoMime = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg' }[config.portrait.split('.').at(-1).toLowerCase()];
 if (photoMime) {
   const photo = await readFile(file(config.portrait));
-  header.background.push(`<image href="data:${photoMime};base64,${photo.toString('base64')}" x="809" y="33" width="381" height="357" class="portrait-photo" opacity=".86" clip-path="url(#portrait-window)" preserveAspectRatio="xMidYMid meet"/>`);
+  header.background.push(`<image href="data:${photoMime};base64,${photo.toString('base64')}" x="809" y="33" width="381" height="357" opacity=".86" clip-path="url(#portrait-window)" preserveAspectRatio="xMidYMid meet"/>`);
 }
-header.effects.push(`
-.portrait-photo{animation:portrait-photo ${cycles.header}s ease-in-out infinite}
-@keyframes portrait-photo{0%,43%{opacity:.09}68%,89%{opacity:.86}100%{opacity:.09}}`);
-const portraitLines = Math.max(portrait.length - 1, 1);
-for (const [i, d] of portrait.entries()) {
-  const contour = i === 0 || i >= portrait.length - 5;
+// Only the top contours animate. The photo and all facial features stay still.
+for (const [i, d] of portrait.slice(0, 5).entries()) {
   header.tube(d, {
     xform: 'translate(809 33) scale(.907)',
-    start: .32 + i / portraitLines * 2.92,
-    duration: contour ? 1.08 : .76,
-    width: contour ? 3.15 : 1.95,
-    alpha: contour ? .97 : .73,
+    start: .32 + i * .17,
+    duration: i === 0 ? 1.08 : .76,
+    width: i === 0 ? 2.55 : 1.5,
+    alpha: i === 0 ? .88 : .58,
+    clipId: 'hairline',
   });
 }
-header.tube('M761 72V43h28m419 0h29v29m0 268v29h-29m-419 0h-28v-29', { start: .1, duration: 1.05, width: 1.9, alpha: .78 });
 header.tube('M53 301H675', { start: 1.15, duration: 1.9, width: 2, alpha: .78 });
 header.text(`@${config.username}`, 72, 74, { size: 20, tone: 'soft', letter: 1, start: .12 });
 header.text(config.name, 48, 208, { size: 146, heading: true, letter: -7, start: .45, duration: 1.1, reveal: true });

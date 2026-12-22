@@ -65,9 +65,10 @@ export class Card {
     return name;
   }
 
-  tube(d, { xform = '', start = .1, duration = .8, width = 3, alpha = 1 } = {}) {
+  tube(d, { xform = '', start = .1, duration = .8, width = 3, alpha = 1, clipId } = {}) {
     const animation = this.animation('tube', start, duration);
-    const props = `class="tube ${animation}" d="${xml(d)}" pathLength="1"`;
+    const clip = clipId ? ` clip-path="url(#${xml(clipId)})"` : '';
+    const props = `class="tube ${animation}" d="${xml(d)}" pathLength="1"${clip}`;
     const wrap = (color, weight) => `<g transform="${xml(xform || 'translate(0 0)')}" opacity="${alpha}"><path ${props} stroke="${color}" stroke-width="${weight}" vector-effect="non-scaling-stroke"/></g>`;
     this.tubes.push(wrap('var(--tube)', width));
   }

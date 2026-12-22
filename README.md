@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="profile/cards/header-dark.svg" alt="Satwik, A coder for fun at IIIT NR, @satwik404-eng. Animated mint portrait tracing." width="100%" />
+  <img src="profile/cards/header-dark.svg" alt="Satwik, A coder for fun at IIIT NR, @satwik404-eng. Static portrait with an animated hairline outline." width="100%" />
 </p>
 
 <p align="center">
