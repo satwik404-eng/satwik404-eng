@@ -7,6 +7,9 @@ export async function writeDocuments(config, cards) {
     [{ id: 'header' }], [{ id: 'about' }], [{ id: 'stack' }],
     [{ id: 'stats' }, { id: 'languages' }], [{ id: 'contributions' }], [{ id: 'projects' }],
   ];
+  if (config.featuredProject) {
+    rows.push([{ id: 'featured-project', href: repository(config.featuredProject.repo) }]);
+  }
   for (let i = 0; i < config.projects.length; i += 2) {
     rows.push(config.projects.slice(i, i + 2).map(({ repo }, j) => ({ id: `project-${i + j + 1}`, href: repository(repo) })));
   }

@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="profile/cards/about-dark.svg" alt="About. Building BYG, an Android attendance app. Making OpenWall, an open-source live wallpaper app. Building cinematic web experiences and browser games." width="100%" />
+  <img src="profile/cards/about-dark.svg" alt="About. Training AI for AirGesture authentication with Ghostkey. Building BYG, an Android attendance app. Making OpenWall, an open-source live wallpaper app. Building cinematic web experiences and browser games." width="100%" />
 </p>
 
 <p align="center">
@@ -21,6 +21,10 @@
 
 <p align="center">
   <img src="profile/cards/projects-dark.svg" alt="Projects" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/satwik404-eng/ghostkey"><img src="profile/cards/featured-project-dark.svg" alt="Ghostkey. AirGesture authentication. Training an AI model to recognize personal gestures in midair. MPU6050 motion capture via ESP32." width="100%" /></a>
 </p>
 
 <p align="center">

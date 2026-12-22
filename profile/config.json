@@ -6,6 +6,7 @@
   "portrait": "portrait.webp",
   "portraitPaths": "portrait-paths.json",
   "about": [
+    {"label": "AI RESEARCH", "text": "Training AI for AirGesture authentication with Ghostkey."},
     {"label": "MOBILE", "text": "Building BYG, an Android attendance app."},
     {"label": "DESKTOP", "text": "Making OpenWall, an open-source live wallpaper app."},
     {"label": "WEB", "text": "Building cinematic web experiences and browser games."}
@@ -20,6 +21,13 @@
     {"name": "Supabase", "icon": "siSupabase"},
     {"name": "WebGL", "icon": "siWebgl"}
   ],
+  "featuredProject": {
+    "name": "Ghostkey",
+    "repo": "ghostkey",
+    "title": "AirGesture authentication",
+    "description": "Training an AI model to recognize personal gestures in midair.",
+    "hardware": "MPU6050 motion capture via ESP32"
+  },
   "projects": [
     {"name": "OpenWall", "repo": "OpenWall", "description": ["Open-source live wallpapers", "for macOS and Windows."], "tag": "Swift"},
     {"name": "BeforeYouGo", "repo": "BYG-Releases", "description": ["Official APKs and release notes", "for my Android attendance app."], "tag": "Android releases"},

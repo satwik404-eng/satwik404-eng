@@ -151,6 +151,18 @@ for (const [i, [label, value]] of [
 if (current.length) contrib.text(range(current), 876, 242, { size: 15, tone: 'quiet', start: 3.05 });
 
 add('projects', 'Projects', full, 108, 10, 90).heading('Projects');
+if (config.featuredProject) {
+  const { name, title, description, hardware } = config.featuredProject;
+  const card = add('featured-project', `${name}. ${title}. ${description} ${hardware}.`, full, 238, 10, 90);
+  card.tube(rounded(17, 17, 1246, 204, 17), { start: .2, duration: 1.25, width: 2.15, alpha: .83 });
+  card.icon('repository', 49, 62, 39, .48, 2.15);
+  card.text(name, 110, 100, { size: 51, heading: true, start: .62 });
+  card.text(title, 52, 153, { size: 29, tone: 'soft', heading: true, start: .97 });
+  card.text(description, 52, 194, { size: 23, start: 1.17, type: true, duration: .9 });
+  card.text(hardware, 1194, 98, { size: 22, anchor: 'end', tone: 'quiet', start: 1.05 });
+  card.tube('M1120 143h71m-14 -13l14 13 -14 13', { start: 1.14, duration: .58, width: 2.2, core: true });
+}
+
 for (const [i, project] of config.projects.entries()) {
   const card = add(`project-${i + 1}`, `${project.name}. ${project.description.join(' ')} ${project.tag}.`, half, 214, 10, 90);
   const t = .2 + i * .19;
