@@ -25,7 +25,7 @@
     "name": "Ghostkey",
     "repo": "ghostkey",
     "title": "AirGesture authentication",
-    "description": "Training an AI model to recognize personal gestures in midair.",
+    "description": "Training an AI model on personal gestures.",
     "hardware": "MPU6050 motion capture via ESP32"
   },
   "projects": [

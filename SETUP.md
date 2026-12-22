@@ -1,4 +1,4 @@
-# Satwik’s neon GitHub profile
+# Satwik’s graphite and mint GitHub profile
 
 Open `preview.html` in a browser for the animated dark preview. The generated README and its SVGs work without a build step.
 
@@ -12,7 +12,7 @@ The initial SVGs use the public GitHub snapshot in `profile/github-public.json`.
 
 Edit `profile/config.json` for the name, bio, projects, and contact buttons. GitHub and LinkedIn are filled in. You can add Instagram and an email address to the links list. Add a new entry with a `name`, a matching icon such as `siInstagram` or `email`, and an HTTPS or mailto `url`.
 
-The header uses hand-traced curves from the portrait in your public developer portfolio. To use a different photo, put it in `profile/`, set `portrait` to its filename, and remove `portraitPaths` to enable automatic tracing.
+The header uses a photo and hand-traced curves from the portrait in your public developer portfolio. To use a different photo, put it in `profile/`, set `portrait` to its filename, and remove `portraitPaths` to enable automatic tracing.
 
 Use Node.js 22 or newer.
 
