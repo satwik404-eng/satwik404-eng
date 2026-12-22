@@ -1,16 +1,43 @@
-## Hi there 👋
+<p align="center">
+  <img src="profile/cards/header-dark.svg" alt="Satwik, A coder for fun at IIIT NR, @satwik404-eng" width="100%" />
+</p>
 
-<!--
-**satwik404-eng/satwik404-eng** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+  <img src="profile/cards/about-dark.svg" alt="About. Building BYG, an Android attendance app. Making OpenWall, an open-source live wallpaper app. Building cinematic web experiences and browser games." width="100%" />
+</p>
 
-Here are some ideas to get you started:
+<p align="center">
+  <img src="profile/cards/stack-dark.svg" alt="Stack. TypeScript, React, Next.js, Kotlin, Android, Swift, Supabase, WebGL." width="100%" />
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+  <img src="profile/cards/stats-dark.svg" alt="Public stats. Commits: unavailable, Pull requests: 1, Issues: 0, Stars earned: 4, Repositories: 5." width="49%" />
+  <img src="profile/cards/languages-dark.svg" alt="Languages by bytes in public repositories. TypeScript 41.1%, Swift 19.8%, CSS 14.4%, Python 10.6%, C# 8.9%, Other 5.2%" width="49%" />
+</p>
+
+<p align="center">
+  <img src="profile/cards/contributions-dark.svg" alt="Contributions. 15 total. Current streak 0 days. Longest streak 2 days." width="100%" />
+</p>
+
+<p align="center">
+  <img src="profile/cards/projects-dark.svg" alt="Projects" width="100%" />
+</p>
+
+<p align="center">
+  <a href="https://github.com/satwik404-eng/OpenWall"><img src="profile/cards/project-1-dark.svg" alt="OpenWall. Open-source live wallpapers for macOS and Windows. Swift." width="49%" /></a>
+  <a href="https://github.com/satwik404-eng/BYG-Releases"><img src="profile/cards/project-2-dark.svg" alt="BeforeYouGo. Official APKs and release notes for my Android attendance app. Android releases." width="49%" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/satwik404-eng/satwik-portfolio"><img src="profile/cards/project-3-dark.svg" alt="Developer Portfolio. A personal site with a cinematic WebGL title sequence. TypeScript." width="49%" /></a>
+  <a href="https://github.com/satwik404-eng/404-the-student-who-never-existed"><img src="profile/cards/project-4-dark.svg" alt="The 404 Archive. A browser mystery told across six connected chapters. TypeScript." width="49%" /></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/satwik404-eng"><img src="profile/cards/link-1-dark.svg" alt="GitHub" width="49%" /></a>
+  <a href="https://www.linkedin.com/in/satwik-sankrityayan-071397434/"><img src="profile/cards/link-2-dark.svg" alt="LinkedIn" width="49%" /></a>
+</p>
+
+<p align="center">
+  <img src="profile/cards/footer-dark.svg" alt="Thanks for stopping by. Updated 2026-12-22." width="100%" />
+</p>

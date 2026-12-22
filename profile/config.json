@@ -1,0 +1,34 @@
+{
+  "username": "satwik404-eng",
+  "name": "Satwik",
+  "role": "A coder for fun",
+  "location": "IIIT NR",
+  "portrait": "portrait.webp",
+  "portraitPaths": "portrait-paths.json",
+  "about": [
+    {"label": "MOBILE", "text": "Building BYG, an Android attendance app."},
+    {"label": "DESKTOP", "text": "Making OpenWall, an open-source live wallpaper app."},
+    {"label": "WEB", "text": "Building cinematic web experiences and browser games."}
+  ],
+  "stack": [
+    {"name": "TypeScript", "icon": "siTypescript"},
+    {"name": "React", "icon": "siReact"},
+    {"name": "Next.js", "icon": "siNextdotjs"},
+    {"name": "Kotlin", "icon": "kotlin"},
+    {"name": "Android", "icon": "siAndroid"},
+    {"name": "Swift", "icon": "siSwift"},
+    {"name": "Supabase", "icon": "siSupabase"},
+    {"name": "WebGL", "icon": "siWebgl"}
+  ],
+  "projects": [
+    {"name": "OpenWall", "repo": "OpenWall", "description": ["Open-source live wallpapers", "for macOS and Windows."], "tag": "Swift"},
+    {"name": "BeforeYouGo", "repo": "BYG-Releases", "description": ["Official APKs and release notes", "for my Android attendance app."], "tag": "Android releases"},
+    {"name": "Developer Portfolio", "repo": "satwik-portfolio", "description": ["A personal site with a cinematic", "WebGL title sequence."], "tag": "TypeScript"},
+    {"name": "The 404 Archive", "repo": "404-the-student-who-never-existed", "description": ["A browser mystery told across", "six connected chapters."], "tag": "TypeScript"}
+  ],
+  "links": [
+    {"name": "GitHub", "icon": "siGithub", "url": "https://github.com/satwik404-eng"},
+    {"name": "LinkedIn", "icon": "linkedin", "url": "https://www.linkedin.com/in/satwik-sankrityayan-071397434/"}
+  ],
+  "footer": "Thanks for stopping by"
+}
