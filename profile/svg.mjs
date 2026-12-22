@@ -55,9 +55,10 @@ export class Card {
     const reset = this.cycleSeconds - .13;
     if (end >= fade) throw new RangeError('Card entrance exceeds its animation cycle');
     const line = kind === 'tube';
-    const hidden = line ? 'opacity:0;stroke-dashoffset:1' : 'opacity:0;transform:translateY(5px)';
-    const shown = line ? 'opacity:1;stroke-dashoffset:0' : 'opacity:1;transform:translateY(0)';
-    const fading = line ? 'opacity:0;stroke-dashoffset:0' : 'opacity:0;transform:translateY(0)';
+    const reveal = kind === 'reveal';
+    const hidden = line ? 'opacity:0;stroke-dashoffset:1' : reveal ? 'opacity:0;clip-path:inset(0 100% 0 0)' : 'opacity:0;transform:translateY(10px)';
+    const shown = line ? 'opacity:1;stroke-dashoffset:0' : reveal ? 'opacity:1;clip-path:inset(0)' : 'opacity:1;transform:translateY(0)';
+    const fading = line ? 'opacity:0;stroke-dashoffset:0' : reveal ? 'opacity:0;clip-path:inset(0)' : 'opacity:0;transform:translateY(0)';
     const css = `.${name}{animation:${name} ${this.cycleSeconds}s cubic-bezier(.22,.72,.24,1) infinite}
 @keyframes ${name}{0%,${percent(start)}%{${hidden}}${percent(end)}%,${percent(fade)}%{${shown}}${percent(reset)}%{${fading}}100%{${hidden}}}`;
     this.rules.set(key, { name, css });
@@ -77,14 +78,15 @@ export class Card {
     });
   }
 
-  text(value, x, y, { size = 23, tone = 'text', anchor = 'start', start = .25, duration = .5, heading = false, letter = 0 } = {}) {
+  text(value, x, y, { size = 23, tone = 'text', anchor = 'start', start = .25, duration = .5, heading = false, reveal = false, letter = 0 } = {}) {
     for (const char of String(value)) this.characters.add(char);
-    const animation = this.animation('fade', start, duration);
+    const animation = this.animation(reveal ? 'reveal' : 'fade', start, duration);
     this.foreground.push(`<text x="${x}" y="${y}" font-family="${heading ? 'Archivo' : 'JetBrains Mono'}" font-size="${size}" fill="var(--${tone})" text-anchor="${anchor}" letter-spacing="${letter}" class="${animation}">${xml(value)}</text>`);
   }
 
   heading(value, x = 55, y = 63) {
-    this.text(value, x, y, { size: 37, heading: true, start: .1 });
+    this.text(value, x, y, { size: 37, heading: true, reveal: true, start: .12, duration: .72 });
+    this.tube(`M${x} ${y + 17}h64`, { start: .28, duration: 1.05, width: 2.65 });
   }
 
   async prepare() {

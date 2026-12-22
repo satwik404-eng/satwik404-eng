@@ -17,7 +17,7 @@ const portrait = config.portraitPaths
 const full = 1280, half = 630;
 const cards = new Map();
 const cycles = {
-  header: 7.6,
+  header: 8.2,
   'featured-project': 10.4,
   about: 7.1,
   stack: 11.8,
@@ -41,7 +41,7 @@ const totalBytes = Object.values(sizes).reduce((total, size) => total + size, 0)
 const languages = Object.entries(sizes).slice(0, 5).map(([name, size]) => [name, size / totalBytes]);
 if (Object.keys(sizes).length > 5) languages.push(['Other', 1 - languages.reduce((sum, [, share]) => sum + share, 0)]);
 
-const header = add('header', `${config.name}, ${config.role} at ${config.location}, @${config.username}`, full, 414);
+const header = add('header', `${config.name}, ${config.role} at ${config.location}, @${config.username}. Animated mint portrait tracing.`, full, 414);
 header.background.push(`
 <defs>
   <clipPath id="portrait-window"><rect x="743" y="24" width="513" height="366" rx="12"/></clipPath>
@@ -54,39 +54,46 @@ header.background.push(`
   <rect x="743" y="24" width="513" height="366" fill="url(#portrait-grid)" opacity=".62"/>
   <circle cx="999" cy="206" r="145" fill="none" stroke="var(--faint)"/>
   <circle cx="999" cy="206" r="117" fill="none" stroke="var(--faint)" stroke-dasharray="2 7"/>
-  <path d="M761 72V43h28m419 0h29v29m0 268v29h-29m-419 0h-28v-29" fill="none" stroke="var(--tube)" stroke-opacity=".54"/>
+  <path d="M761 72V43h28m419 0h29v29m0 268v29h-29m-419 0h-28v-29" fill="none" stroke="var(--faint)"/>
 </g>
 <path d="M53 301H675" stroke="var(--faint)"/>
 <circle cx="56" cy="67" r="4" fill="var(--tube)"/>`);
 const photoMime = { webp: 'image/webp', png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg' }[config.portrait.split('.').at(-1).toLowerCase()];
 if (photoMime) {
   const photo = await readFile(file(config.portrait));
-  header.background.push(`<image href="data:${photoMime};base64,${photo.toString('base64')}" x="809" y="33" width="381" height="357" opacity=".91" clip-path="url(#portrait-window)" preserveAspectRatio="xMidYMid meet"/>`);
+  header.background.push(`<image href="data:${photoMime};base64,${photo.toString('base64')}" x="809" y="33" width="381" height="357" class="portrait-photo" opacity=".86" clip-path="url(#portrait-window)" preserveAspectRatio="xMidYMid meet"/>`);
 }
+header.effects.push(`
+.portrait-photo{animation:portrait-photo ${cycles.header}s ease-in-out infinite}
+@keyframes portrait-photo{0%,43%{opacity:.09}68%,89%{opacity:.86}100%{opacity:.09}}`);
+const portraitLines = Math.max(portrait.length - 1, 1);
 for (const [i, d] of portrait.entries()) {
-  const contour = i === 0 || i >= portrait.length - 4;
+  const contour = i === 0 || i >= portrait.length - 5;
   header.tube(d, {
     xform: 'translate(809 33) scale(.907)',
-    start: .25 + i * .035,
-    duration: 1.15,
-    width: contour ? 1.6 : 1,
-    alpha: photoMime ? (contour ? .47 : .15) : .95,
+    start: .32 + i / portraitLines * 2.92,
+    duration: contour ? 1.08 : .76,
+    width: contour ? 3.15 : 1.95,
+    alpha: contour ? .97 : .73,
   });
 }
-header.text(`@${config.username}`, 72, 74, { size: 20, tone: 'soft', letter: 1, start: .06 });
-header.text(config.name, 48, 208, { size: 146, heading: true, letter: -7, start: .13, duration: .62 });
-header.text(config.role, 56, 259, { size: 34, tone: 'quiet', heading: true, start: .25 });
-header.icon('pin', 54, 330, 25, .34, 1.5);
-header.text(config.location, 92, 350, { size: 23, tone: 'quiet', start: .4 });
+header.tube('M761 72V43h28m419 0h29v29m0 268v29h-29m-419 0h-28v-29', { start: .1, duration: 1.05, width: 1.9, alpha: .78 });
+header.tube('M53 301H675', { start: 1.15, duration: 1.9, width: 2, alpha: .78 });
+header.text(`@${config.username}`, 72, 74, { size: 20, tone: 'soft', letter: 1, start: .12 });
+header.text(config.name, 48, 208, { size: 146, heading: true, letter: -7, start: .45, duration: 1.1, reveal: true });
+header.text(config.role, 56, 259, { size: 34, tone: 'quiet', heading: true, start: 1.16, duration: .94, reveal: true });
+header.icon('pin', 54, 330, 25, 1.7, 1.8);
+header.text(config.location, 92, 350, { size: 23, tone: 'quiet', start: 1.87, duration: .68, reveal: true });
 
 const about = add('about', `About. ${config.about.map(item => item.text).join(' ')}`, full, 139 + 59 * config.about.length);
 about.heading('About');
 for (const [i, item] of config.about.entries()) {
   const y = 128 + i * 59;
-  if (i === 0) about.background.push(`<rect x="37" y="${y - 31}" width="1206" height="54" rx="7" fill="var(--panel)"/><path d="M38 ${y - 24}v40" stroke="var(--tube)" stroke-width="2"/>`);
+  if (i === 0) about.background.push(`<rect x="37" y="${y - 28}" width="1206" height="51" rx="7" fill="var(--panel)"/>`);
   else about.background.push(`<path d="M55 ${y + 23}H1225" stroke="var(--faint)"/>`);
-  about.text(item.label, 55, y + 2, { size: 20, tone: i === 0 ? 'soft' : 'quiet', start: .12 + i * .08, letter: 1 });
-  about.text(item.text, 275, y + 2, { size: 27, heading: true, start: .19 + i * .08 });
+  about.tube(`M38 ${y - 16}v28`, { start: .55 + i * .35, duration: .56, width: 2.6, alpha: i ? .58 : 1 });
+  about.text(item.label, 55, y + 2, { size: 20, tone: i === 0 ? 'soft' : 'quiet', start: .47 + i * .36, letter: 1 });
+  about.text(item.text, 275, y + 2, { size: 27, heading: true, start: .61 + i * .37, duration: .8, reveal: true });
 }
 
 const stack = add('stack', `Stack. ${config.stack.map(item => item.name).join(', ')}.`, full, 111 + Math.ceil(config.stack.length / 8) * 105);
@@ -95,8 +102,9 @@ for (const [i, tool] of config.stack.entries()) {
   const x = 52 + (i % 8) * 147;
   const y = 95 + Math.floor(i / 8) * 105;
   if (i % 8) stack.background.push(`<path d="M${x - 5} ${y}v85" stroke="var(--faint)"/>`);
-  stack.icon(tool.icon, x + 49, y + 5, 32, .15 + i * .085, 1.55);
-  stack.text(tool.name, x + 65, y + 70, { size: 18, start: .26 + i * .085, anchor: 'middle' });
+  stack.tube(`M${x + 49} ${y + 81}h32`, { start: .48 + i * .22, duration: .65, width: 2.18 });
+  stack.icon(tool.icon, x + 49, y + 5, 32, .28 + i * .22, 1.9);
+  stack.text(tool.name, x + 65, y + 70, { size: 18, start: .49 + i * .22, anchor: 'middle' });
 }
 
 const statsItems = [
@@ -110,7 +118,8 @@ for (const [i, [label, value]] of statsItems.entries()) {
   const y = 161 + i * 51;
   stats.text(label, 40, y, { size: 23, start: .12 + i * .10 });
   stats.background.push(`<path d="M40 ${y + 15}H590" stroke="var(--faint)"/>`);
-  stats.text(number(value), 589, y + 1, { size: 34, tone: 'soft', start: .24 + i * .09, anchor: 'end' });
+  stats.tube(`M40 ${y + 15}h38`, { start: .51 + i * .26, duration: .71, width: 2.2, alpha: .77 });
+  stats.text(number(value), 589, y + 1, { size: 34, tone: 'soft', start: .59 + i * .28, duration: .63, anchor: 'end' });
 }
 if (data.stats.commits == null) stats.text('Commits pending authenticated refresh.', 40, 387, { size: 17, tone: 'quiet', start: .65 });
 
@@ -122,7 +131,7 @@ for (const [i, [name, share]] of languages.entries()) {
   const y = 160 + i * 41;
   lang.text(name, 40, y, { size: 20, start: .16 + i * .11 });
   lang.background.push(`<path d="M184 ${y - 5}h295" stroke="var(--faint)" stroke-width="6" stroke-linecap="round"/>`);
-  if (share > 0) lang.tube(`M184 ${y - 5}h${(295 * share).toFixed(1)}`, { start: .23 + i * .12, duration: 1.2, width: 5.5 });
+  if (share > 0) lang.tube(`M184 ${y - 5}h${(295 * share).toFixed(1)}`, { start: .39 + i * .19, duration: 1.5, width: 6.7 });
   lang.text(`${(100 * share).toFixed(1)}%`, 589, y, { size: 20, tone: 'quiet', start: .3 + i * .12, anchor: 'end' });
 }
 if (!languages.length) lang.text('No public language data.', 40, 166, { size: 21, tone: 'quiet', start: .8 });
@@ -163,7 +172,7 @@ for (const [week, days] of weeks) {
     if (day.count) pulse.push(`<rect x="${x}" y="${y}" width="11" height="14" rx="2"/>`);
     return `<rect x="${x}" y="${y}" width="11" height="14" rx="2" fill="var(--tube)" fill-opacity="${opacities[day.level]}" stroke="${day.level ? 'var(--tube)' : 'var(--faint)'}" stroke-width="1.15"/>`;
   });
-  contrib.foreground.push(`<g class="${contrib.animation('fade', .17 + week * .023, .40)}">${tiles.join('')}</g>`);
+  contrib.foreground.push(`<g class="${contrib.animation('fade', .34 + week * .047, .47)}">${tiles.join('')}</g>`);
 }
 if (pulse.length) {
   contrib.foreground.push(`<defs><linearGradient id="pulse"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient><mask id="pulse-cells" maskUnits="userSpaceOnUse" x="45" y="126" width="780" height="144"><g fill="white">${pulse.join('')}</g></mask></defs><g mask="url(#pulse-cells)"><rect class="pulse" x="0" y="130" width="83" height="140" fill="url(#pulse)"/></g>`);
@@ -253,8 +262,9 @@ for (const [i, project] of config.projects.entries()) {
   const card = add(`project-${i + 1}`, `${project.name}. ${project.description.join(' ')} ${project.tag}.`, half, 195);
   const t = .2 + i * .19;
   card.background.push('<path d="M43 151H587" stroke="var(--faint)"/>');
+  card.tube('M43 151H587', { start: t + .3, duration: 1.39, width: 2, alpha: .68 });
   card.icon('repository', 40, 35, 33, t + .25, 2);
-  card.text(project.name, 93, 62, { size: 32, heading: true, start: t + .55 });
+  card.text(project.name, 93, 62, { size: 32, heading: true, start: t + .55, duration: .82, reveal: true });
   for (const [j, line] of project.description.entries()) {
     card.text(line, 43, 104 + j * 28, { size: 22, start: t + .8 + j * .2 });
   }
@@ -266,12 +276,14 @@ const linkWidth = config.links.length > 2 ? 303 : half;
 for (const [i, link] of config.links.entries()) {
   const card = add(`link-${i + 1}`, link.name, linkWidth, 99);
   card.tube(`M${linkWidth - 62} 49h22m-7 -7l7 7 -7 7`, { start: .16 + i * .11, duration: .6, width: 1.55 });
-  card.icon(link.icon, 36, 35, 29, .55 + i * .23, 1.55);
+  card.tube(`M35 76H${linkWidth - 36}`, { start: .34 + i * .18, duration: 1.18, width: 2, alpha: .62 });
+  card.icon(link.icon, 36, 35, 29, .55 + i * .23, 1.8);
   card.text(link.name, 83, 59, { size: 25, heading: true, start: .95 + i * .23 });
 }
 
 const footer = add('footer', `${config.footer}. Updated ${data.updated}.`, full, 116);
-footer.text(config.footer, 51, 73, { size: 33, heading: true, start: .13 });
+footer.tube('M52 87h87', { start: .45, duration: 1.1, width: 2.4 });
+footer.text(config.footer, 51, 73, { size: 33, heading: true, start: .2, duration: 1.2, reveal: true });
 const printedDate = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(data.updated + 'T00:00:00Z'));
 footer.text(`Stats updated ${printedDate}`, 1227, 72, { size: 19, tone: 'quiet', anchor: 'end', start: .22 });
 
