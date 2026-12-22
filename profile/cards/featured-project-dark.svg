@@ -5,8 +5,6 @@
 @font-face{font-family:"JetBrains Mono";src:url(data:font/woff2;base64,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) format('woff2')}
 svg{--canvas:#111515;--bg:#171B1B;--panel:#202626;--edge:#394443;--tube:#A7DBC2;--soft:#AFDEC9;--text:#F0F4F1;--quiet:#B1BEB8;--faint:#36413E}
 .tube{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:0}
-@keyframes draw{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
-@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .pulse{animation:pulse 11s linear infinite;opacity:0}
 @keyframes pulse{0%,54%{opacity:0;transform:translateX(0)}60%{opacity:.42}76%{opacity:0;transform:translateX(774px)}100%{opacity:0}}
 
@@ -18,16 +16,26 @@ svg{--canvas:#111515;--bg:#171B1B;--panel:#202626;--edge:#394443;--tube:#A7DBC2;
 @keyframes gesture-marker{0%,8%{offset-distance:0%;opacity:0}12%{opacity:1}46%,65%{offset-distance:100%;opacity:1}80%,100%{offset-distance:100%;opacity:0}}
 @keyframes data-packet{0%,36%{offset-distance:0%;opacity:0}40%{opacity:1}64%{opacity:1}68%,100%{offset-distance:100%;opacity:0}}
 @keyframes signal-trace{0%,44%{stroke-dashoffset:1;opacity:0}46%{opacity:1}84%,91%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.motion0{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.08s both}
-.motion1{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.16s both}
-.motion2{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.25s both}
-.motion3{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.32s both}
-.motion4{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.43s both}
-.motion5{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.12s both}
-.motion6{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.17s both}
-.motion7{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.21s both}
-.motion8{animation:arrive 0.5s cubic-bezier(.22,.72,.24,1) 0.3s both}
-.motion9{animation:draw 0.42s cubic-bezier(.22,.72,.24,1) 0.5s both}
+.motion0{animation:motion0 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion0{0%,0.769%{opacity:0;transform:translateY(5px)}5.577%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion1{animation:motion1 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion1{0%,1.538%{opacity:0;transform:translateY(5px)}6.346%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion2{animation:motion2 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion2{0%,2.404%{opacity:0;transform:translateY(5px)}7.212%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion3{animation:motion3 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion3{0%,3.077%{opacity:0;transform:translateY(5px)}7.885%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion4{animation:motion4 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion4{0%,4.135%{opacity:0;transform:translateY(5px)}8.942%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion5{animation:motion5 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion5{0%,1.154%{opacity:0;transform:translateY(5px)}5.962%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion6{animation:motion6 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion6{0%,1.635%{opacity:0;transform:translateY(5px)}6.442%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion7{animation:motion7 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion7{0%,2.019%{opacity:0;transform:translateY(5px)}6.827%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion8{animation:motion8 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion8{0%,2.885%{opacity:0;transform:translateY(5px)}7.692%,94.423%{opacity:1;transform:translateY(0)}98.750%{opacity:0;transform:translateY(0)}100%{opacity:0;transform:translateY(5px)}}
+.motion9{animation:motion9 10.4s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes motion9{0%,4.808%{opacity:0;stroke-dashoffset:1}8.846%,94.423%{opacity:1;stroke-dashoffset:0}98.750%{opacity:0;stroke-dashoffset:0}100%{opacity:0;stroke-dashoffset:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.pulse,.motion-only{display:none}}
 </style>
 <rect x="1" y="1" width="1278" height="306" rx="18" fill="var(--bg)" stroke="var(--edge)" stroke-width="1.5"/>
