@@ -16,8 +16,19 @@ const portrait = config.portraitPaths
   : await tracePortrait(fileURLToPath(file(config.portrait)));
 const full = 1280, half = 630;
 const cards = new Map();
+const cycles = {
+  header: 7.6,
+  'featured-project': 10.4,
+  about: 7.1,
+  stack: 11.8,
+  stats: 9.6,
+  languages: 10.1,
+  contributions: 11,
+  projects: 9.4,
+  footer: 10.6,
+};
 const add = (id, name, width, height) => {
-  const card = new Card(name, width, height);
+  const card = new Card(name, width, height, cycles[id] ?? 9.8);
   cards.set(id, card);
   return card;
 };

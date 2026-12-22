@@ -35,8 +35,8 @@ export const rounded = (x, y, w, h, r) =>
   `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`;
 
 export class Card {
-  constructor(name, width, height) {
-    Object.assign(this, { name, width, height });
+  constructor(name, width, height, cycleSeconds) {
+    Object.assign(this, { name, width, height, cycleSeconds });
     this.rules = new Map();
     this.background = [];
     this.tubes = [];
@@ -49,8 +49,17 @@ export class Card {
     const key = `${kind}-${start}-${duration}`;
     if (this.rules.has(key)) return this.rules.get(key).name;
     const name = `motion${this.rules.size}`;
-    const motion = kind === 'tube' ? 'draw' : 'arrive';
-    const css = `.${name}{animation:${motion} ${duration}s cubic-bezier(.22,.72,.24,1) ${start}s both}`;
+    const percent = seconds => (100 * seconds / this.cycleSeconds).toFixed(3);
+    const end = start + duration;
+    const fade = this.cycleSeconds - .58;
+    const reset = this.cycleSeconds - .13;
+    if (end >= fade) throw new RangeError('Card entrance exceeds its animation cycle');
+    const line = kind === 'tube';
+    const hidden = line ? 'opacity:0;stroke-dashoffset:1' : 'opacity:0;transform:translateY(5px)';
+    const shown = line ? 'opacity:1;stroke-dashoffset:0' : 'opacity:1;transform:translateY(0)';
+    const fading = line ? 'opacity:0;stroke-dashoffset:0' : 'opacity:0;transform:translateY(0)';
+    const css = `.${name}{animation:${name} ${this.cycleSeconds}s cubic-bezier(.22,.72,.24,1) infinite}
+@keyframes ${name}{0%,${percent(start)}%{${hidden}}${percent(end)}%,${percent(fade)}%{${shown}}${percent(reset)}%{${fading}}100%{${hidden}}}`;
     this.rules.set(key, { name, css });
     return name;
   }
@@ -97,8 +106,6 @@ export class Card {
 ${this.fontCss}
 svg{${tokens}}
 .tube{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1;stroke-dashoffset:0}
-@keyframes draw{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
-@keyframes arrive{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 .pulse{animation:pulse 11s linear infinite;opacity:0}
 @keyframes pulse{0%,54%{opacity:0;transform:translateX(0)}60%{opacity:.42}76%{opacity:0;transform:translateX(774px)}100%{opacity:0}}
 ${this.effects.join('\n')}
