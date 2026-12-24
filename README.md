@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <img src="profile/cards/stats-dark.svg" alt="Public stats. Commits: 16, Pull requests: 1, Issues: 0, Stars earned: 5, Repositories: 6." width="49%" />
+  <img src="profile/cards/stats-dark.svg" alt="Public stats. Commits: 16, Pull requests: 1, Issues: 0, Stars earned: 6, Repositories: 6." width="49%" />
   <img src="profile/cards/languages-dark.svg" alt="Languages by bytes in public repositories. TypeScript 41.1%, Swift 19.8%, CSS 14.4%, Python 10.6%, C# 8.9%, Other 5.2%" width="49%" />
 </p>
 
@@ -43,5 +43,5 @@
 </p>
 
 <p align="center">
-  <img src="profile/cards/footer-dark.svg" alt="Thanks for stopping by. Updated 2026-12-23." width="100%" />
+  <img src="profile/cards/footer-dark.svg" alt="Thanks for stopping by. Updated 2026-12-24." width="100%" />
 </p>
