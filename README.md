@@ -20,7 +20,7 @@
 </p>
 
 <p align="center">
-  <img src="profile/cards/contributions-dark.svg" alt="Contributions. 24 total. Current streak 2 days. Longest streak 2 days." width="100%" />
+  <img src="profile/cards/contributions-dark.svg" alt="Contributions. 24 total. Current streak 0 days. Longest streak 2 days." width="100%" />
 </p>
 
 <p align="center">
@@ -43,5 +43,5 @@
 </p>
 
 <p align="center">
-  <img src="profile/cards/footer-dark.svg" alt="Thanks for stopping by. Updated 2026-12-24." width="100%" />
+  <img src="profile/cards/footer-dark.svg" alt="Thanks for stopping by. Updated 2026-12-25." width="100%" />
 </p>
