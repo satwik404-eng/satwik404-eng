@@ -43,5 +43,5 @@
 </p>
 
 <p align="center">
-  <img src="profile/cards/footer-dark.svg" alt="Thanks for stopping by. Updated 2026-12-25." width="100%" />
+  <img src="profile/cards/footer-dark.svg" alt="Thanks for stopping by. Updated 2026-12-26." width="100%" />
 </p>
